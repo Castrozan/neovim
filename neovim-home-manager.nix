@@ -47,7 +47,7 @@ let
     ruff
 
     nixd
-    nixfmt-rfc-style
+    nixfmt
     statix
     deadnix
 
