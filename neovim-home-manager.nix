@@ -7,6 +7,7 @@
 let
   settings = config.neovimConfiguration;
   configurationSource = ./program-configuration;
+  liveCheckoutPath = pkgs.liveCheckoutPath or (path: "${path}");
   configurationTarget = ".config/nvim";
   stateDirectory = "${config.xdg.stateHome}/nvim/configuration";
   mutableAssets =
@@ -32,7 +33,7 @@ let
   configuration = pkgs.runCommand "neovim-configuration" { } ''
     mkdir -p "$out"
     for source in ${configurationSource}/{*,.[!.]*}; do
-      ln -s "$source" "$out/"
+      ln -s "${liveCheckoutPath configurationSource}/$(basename "$source")" "$out/"
     done
     ${lib.concatMapStringsSep "\n" (
       asset: "ln -sfn ${lib.escapeShellArg asset.destination} \"$out/${asset.name}\""
@@ -132,7 +133,9 @@ in
 
     xdg.dataFile = {
       "nvim/site/spell/pt.utf-8.spl".source = brazilianPortugueseSpellFile;
-      "nvim/KEYMAPS_POLICY.md".source = ./KEYMAPS_POLICY.md;
+      "nvim/KEYMAPS_POLICY.md".source = config.lib.file.mkOutOfStoreSymlink (
+        liveCheckoutPath ./KEYMAPS_POLICY.md
+      );
     };
 
     programs.neovim = {
