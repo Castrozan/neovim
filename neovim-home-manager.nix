@@ -121,7 +121,7 @@ in
             let
               previous = "${config.home.homeDirectory}/${configurationTarget}/${asset.name}";
             in
-            "run ${pkgs.python3}/bin/python3 ${./scripts/seed-configuration-state.py} "
+            "[ -e ${lib.escapeShellArg asset.destination} ] || run ${pkgs.python3}/bin/python3 ${./scripts/seed-configuration-state.py} "
             + lib.escapeShellArgs [
               stateDirectory
               asset.source
