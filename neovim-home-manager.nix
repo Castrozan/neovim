@@ -32,9 +32,9 @@ let
       ];
   configuration = pkgs.runCommand "neovim-configuration" { } ''
     mkdir -p "$out"
-    for source in ${configurationSource}/{*,.[!.]*}; do
-      ln -s "${liveCheckoutPath configurationSource}/$(basename "$source")" "$out/"
-    done
+    ${lib.concatMapStringsSep "\n" (
+      name: "ln -s ${lib.escapeShellArg (liveCheckoutPath (configurationSource + "/${name}"))} \"$out/\""
+    ) (builtins.attrNames (builtins.readDir configurationSource))}
     ${lib.concatMapStringsSep "\n" (
       asset: "ln -sfn ${lib.escapeShellArg asset.destination} \"$out/${asset.name}\""
     ) mutableAssets}
