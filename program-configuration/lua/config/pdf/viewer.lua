@@ -45,7 +45,7 @@ local function open_document(buffer)
     if not Snacks.image.supports_terminal() or not Snacks.image.terminal.env().placeholders then
       show_message(
         buffer,
-        "PDF scrolling requires Kitty graphics with Unicode placeholders, as in Herdr, Kitty, or Ghostty."
+        "PDF scrolling requires Kitty graphics with Unicode placeholders, as in Kitty or Ghostty."
       )
       return
     end
